@@ -18,9 +18,6 @@
   "author": "",
   "license": "ISC",
   "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/MohmmadNada/skoda-parts-e2e/issues"
-  },
   "homepage": "https://github.com/MohmmadNada/skoda-parts-e2e#readme",
   "devDependencies": {
     "@playwright/test": "^1.59.1",

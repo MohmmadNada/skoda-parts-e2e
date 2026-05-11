@@ -32,10 +32,19 @@ npm run test:checkout
 
 # Run with headed browser (visible)
 npm run test:headed
+```
 
-# Open the HTML report
+### HTML Report
+
+After every local run the HTML report opens in your browser automatically.
+
+To re-open it later:
+
+```bash
 npm run report
 ```
+
+> On CI (`CI=true`) the report is generated but not auto-opened.
 
 ---
 
