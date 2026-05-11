@@ -13,3 +13,10 @@ export interface IAutocompleteSuggestion {
   title: string;
   modelTags: string[];
 }
+
+export interface ICheckoutData {
+  productPath: string;
+  orderPath: string;
+  orderUrlPattern: RegExp;
+  validationErrorMessage: string;
+}
