@@ -29,7 +29,7 @@ skoda-parts-e2e/
 │   │   └── index.ts                  # All custom fixtures wired here
 │   ├── pages/
 │   │   ├── BasePage.ts               # Shared page methods
-│   │   ├── SearchPage.ts             # Search feature page object
+│   │   ├── HomePage.ts               # Home/search feature page object
 │   │   └── CheckoutPage.ts           # Checkout feature page object
 │   ├── components/
 │   │   └── [Name].component.ts       # Reusable UI components
@@ -118,7 +118,8 @@ Always follow this order — one blank line between each group:
 import { test, expect } from '@playwright/test';
 
 // 2. Internal src/ imports (fixtures, pages, components, utils)
-import { searchPage } from '../../src/fixtures';
+import { homePage } from '../../src/fixtures';
+import { findIncompatibleCards, incompatibleCardsMessage } from '../../src/utils/helpers';
 
 // 3. Data imports
 import { searchData } from '../../src/data/search.data';

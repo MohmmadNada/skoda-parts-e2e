@@ -1,0 +1,35 @@
+import { test, expect } from '../../src/fixtures';
+
+import { searchData } from '../../src/data/search.data';
+import { findIncompatibleCards, incompatibleCardsMessage } from '../../src/utils/helpers';
+
+/**
+ * TC-001: Search results should only display products compatible with the selected model
+ * Feature: Search | Type: Functional | Priority: High
+ */
+test.describe('TC-001: Search results compatibility with selected model', () => {
+
+  test.beforeEach(async ({ page, homePage }) => {
+    await page.goto(searchData.catalogPath);
+  });
+
+  test(`should return only ${searchData.expectedModel}-compatible products when searching "${searchData.term}"`, async ({ page, homePage }) => {
+    // Step 1: Type search term
+    await homePage.enterSearchTerm(searchData.term);
+
+    // Step 2: Click Search
+    await homePage.clickSearchButton();
+
+    // Confirm results page loaded
+    await expect(page).toHaveURL(new RegExp(searchData.term, 'i'));
+    await expect(homePage.getProductList()).toBeVisible();
+
+    // Step 4: Collect all product compatibility tags
+    const cards = await homePage.collectProductCards();
+    expect(cards.length, 'Expected at least one product in search results').toBeGreaterThan(0);
+
+    // Assert: every product must include the expected model in its compatibility text
+    const incompatible = findIncompatibleCards(cards, searchData.expectedModel);
+    expect(incompatible, incompatibleCardsMessage(incompatible, searchData.expectedModel)).toHaveLength(0);
+  });
+});
