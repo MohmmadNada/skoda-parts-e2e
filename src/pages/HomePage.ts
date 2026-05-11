@@ -2,7 +2,7 @@ import { Page, Locator } from '@playwright/test';
 
 import { BasePage } from './BasePage';
 
-import { IProductCard } from '../types';
+import { IProductCard, IAutocompleteSuggestion } from '../types';
 
 export class HomePage extends BasePage {
   private readonly searchButton: Locator = this.page.getByRole('button', { name: 'Search' });
@@ -10,6 +10,9 @@ export class HomePage extends BasePage {
   private readonly productList: Locator = this.page.locator('#items');
   // li:not(.stored) — filters out hidden detail rows interleaved with product cards
   private readonly productCards: Locator = this.page.locator('#items li:not(.stored)');
+  // CSS — third-party site, no testId available
+  private readonly autocompleteDropdown: Locator = this.page.locator('.luigi-ac-result');
+  private readonly autocompleteProducts: Locator = this.page.locator('.luigi-ac-product');
 
   constructor(page: Page) {
     super(page);
@@ -30,6 +33,25 @@ export class HomePage extends BasePage {
   async clickSearchButton(): Promise<void> {
     await this.searchButton.click();
     await this.page.waitForLoadState('networkidle');
+  }
+
+  getAutocompleteDropdown(): Locator {
+    return this.autocompleteDropdown;
+  }
+
+  async collectAutocompleteSuggestions(): Promise<IAutocompleteSuggestion[]> {
+    await this.autocompleteDropdown.waitFor({ state: 'visible' });
+    const count = await this.autocompleteProducts.count();
+    const suggestions: IAutocompleteSuggestion[] = [];
+
+    for (let i = 0; i < count; i++) {
+      const item = this.autocompleteProducts.nth(i);
+      const title = (await item.getAttribute('data-autocomplete-value')) ?? `Suggestion #${i + 1}`;
+      const modelTags = await item.locator('.LBModels span').allTextContents();
+      suggestions.push({ title, modelTags });
+    }
+
+    return suggestions;
   }
 
   async collectProductCards(): Promise<IProductCard[]> {

@@ -8,3 +8,8 @@ export interface ISearchData {
   expectedModel: string;
   catalogPath: string;
 }
+
+export interface IAutocompleteSuggestion {
+  title: string;
+  modelTags: string[];
+}
