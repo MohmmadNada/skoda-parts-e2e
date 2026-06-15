@@ -20,3 +20,8 @@ export interface ICheckoutData {
   orderUrlPattern: RegExp;
   validationErrorMessage: string;
 }
+
+export interface ICartData {
+  productPath: string;
+  expectedCartCount: string;
+}

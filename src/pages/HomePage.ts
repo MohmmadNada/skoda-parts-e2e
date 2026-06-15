@@ -13,9 +13,15 @@ export class HomePage extends BasePage {
   // CSS — third-party site, no testId available
   private readonly autocompleteDropdown: Locator = this.page.locator('.luigi-ac-result');
   private readonly autocompleteProducts: Locator = this.page.locator('.luigi-ac-product');
+  // CSS — third-party site, no testId available
+  private readonly cartCount: Locator = this.page.locator('#cart-count');
 
   constructor(page: Page) {
     super(page);
+  }
+
+  getCartCount(): Locator {
+    return this.cartCount;
   }
 
   getSearchInput(): Locator {
